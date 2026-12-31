@@ -18,6 +18,7 @@
 ## 📁 项目
 
 - 主项目：`vkk_client_flutter` monorepo，详见 [知识页](/Users/suwenguang/cow/agents/kk/knowledge/entities/vkk-client-flutter.md)
+- **共享知识库 kiki**（2026-12-31）：实体目录 `~/cow/shared/kiki/knowledge/`，`kk/knowledge` 和 `kk-worker/knowledge` 都是指向它的软链接；CowAgent 根 `~/cow/knowledge/` 不在其中。放在 `~/cow/shared/` 而非 `agents/` 下，是为了避免与将来 id 为 kiki 的智能体 workspace 冲突。写知识页时路径仍写 `/Users/suwenguang/cow/agents/kk/knowledge/...`（经软链接穿透），kk-worker 实时可见，但它的向量索引需自行重建才能搜到
 - 研发流程：KiKi 产品，需求在 `知识库/需求池` 按 规划中→分析中→开发中→测试中→待发布→已发生产 流转，归档时才落笔产品域/开发域/测试域，执行靠 `.pi/extensions/knowledge-flow` 与 `.pi/skills`；详见 [流程页](/Users/suwenguang/cow/agents/kk/knowledge/concepts/vkk-rd-process.md)
 - 2026-12-31：拉取 main 快进 95 提交，版本 1.3.6+480 → +483，无依赖变更
 
@@ -25,7 +26,9 @@
 
 - 已配置 API：仅 `OPENAI_API_BASE`；`image-generation` 技能因缺图片生成 Key 未就绪
 - 知识库索引：`knowledge/index.md`；分类 system / entities / concepts
-- 开发环境：Flutter 3.38.5 / Rust 1.100 / Node 24 / `pi` 1.12.0 / `gitee` CLI 齐全；`vkk_client_flutter` 已 `pub get`，守卫测试可跑绿；**proto 生成物、cargo target、quasar node_modules 尚未生成**
+- 开发环境（2026-12-31 已就绪）：Flutter 3.38.5 / Rust 1.100 + nightly-2026-11-21 / Node 24 / `pi` 1.12.0 / `gitee` CLI；Flutter 已 `pub get`，proto 三端生成物（Dart 877 文件 / Rust `rust_server_proto` 已编译 / Quasar 374 文件）与 `quasar/node_modules` 均已生成；守卫测试与 SVIP 单测可跑绿
+- 本机代理：`http://127.0.0.1:7890`（访问 GitHub / pub.dev / npm 时给命令加 `https_proxy`/`http_proxy`，例如 `generate.sh` 克隆 protobuf 仓库、`generate-grpc.sh` 下载插件）
+- 坑：`doger_proto/dart/generate.sh` 第 7 步会改 `doger_dart_pb/pubspec.lock`（源改成 pub.dev、版本漂移），跑完要 `git checkout -- doger_proto/dart/doger_dart_pb/pubspec.lock`
 - 在该仓库开发的硬约束（编译前先问、只在 worktree 写、需求ID 闸门、方案门禁 `passed` 才写代码）及 kk 的工具缺口，见 [开发约束页](/Users/suwenguang/cow/agents/kk/knowledge/concepts/vkk-dev-rules.md)
 
 ## 📌 待办 / 开放问题
