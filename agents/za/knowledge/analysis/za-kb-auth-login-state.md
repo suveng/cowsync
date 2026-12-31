@@ -63,6 +63,7 @@ MCP 侧五处：`constants.ts`（PLATFORMS + TOOLS_VERSION 递增）/ `normalize
 
 ## Related
 
+- **需求目录（docfirst spec 正本）**：`jy-knowledge/需求池/分析中/20261231154220-登录态za代登录与kb-auth扩展停用/`——`2-设计.md §1` 契约 / 验收 / 边界 / 禁止项，`执行记录/` 代理根因排查。改动本页 SOP 前先改那边。
 - [众安研发经验与踩坑教训](za-dev-lessons.md) — 平台注意事项（shipx / 绿洲）与 umi.js 取包假阴性
 - [众安项目群](../entities/zhong-an-projects.md) — 四条系统线与工作区布局
 - [目录即状态的 Agent 驱动开发模式](../concepts/agent-driven-kb-dev-pattern.md) — kb-auth 是「规矩落成门禁」思路在鉴权层的体现
