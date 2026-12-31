@@ -8,6 +8,7 @@
 ## Analysis（流程 / 方案）
 - [众安研发流程（KB 工作流）](analysis/za-kb-dev-workflow.md) — 目录即状态的需求七态、D1–D5 门禁、角色流水线、九维代码评审、版本化发车、分支与提交规范、产物文件实际形态
 - [众安研发经验与踩坑教训](analysis/za-dev-lessons.md) — 压缩摘要幻觉、Nacos/merge 发布门禁、mvn 挂死跑法、shipx/绿洲/lingxi 平台注意事项、该问与不该问用户的事、流程演化时间线
+- [众安 kb-auth 登录态机制](analysis/za-kb-auth-login-state.md) — Chrome 扩展采集 → 本地 MCP :18765 → auth-store.json 的链路、各平台凭证形态、auth_get 取用方式、失效刷新步骤、新增平台登记清单
 
 ## Concepts（方法论）
 - [目录即状态的 Agent 驱动开发模式](concepts/agent-driven-kb-dev-pattern.md) — 从众安 KB 工作流抽象的七个可复用设计：目录即状态、单一真源脚本派生、PM 做门禁子 agent 做执行、一写者一目录、固定视角评审
