@@ -12,7 +12,7 @@
 ## 联系方式
 
 - **微信**: 
-- **邮箱**: 
+- **邮箱**: wb_suwenguang001@zhongan.com（众安工作邮箱；NSSO / AD 账号 `wb_suwenguang001`）
 - **其他**: 
 
 ## 重要日期
