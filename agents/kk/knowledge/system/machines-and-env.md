@@ -6,15 +6,15 @@
 
 ## 设备一览
 
-| 设备（运行时显示名） | 主机名 | 用户 / 家目录 | 项目工作目录 | 系统 |
-|---|---|---|---|---|
-| kkk 的 Mac Pro（本机） | kkkdeMac-Pro.local | kiki / /Users/kiki | /Users/kiki/orca/projects/vkk_client_flutter | macOS 26.7.5，Mac Pro (MacPro7,1)，32GB |
-| 苏文广的 iMac Pro（另一台） | 待补 | suwenguang / /Users/suwenguang | /Users/suwenguang/orca/vkk_client_flutter（旧克隆 /Users/suwenguang/doger/vkk_client_flutter 已不用） | iMac Pro，macOS |
+| 设备（运行时显示名） | 位置 | 主机名 | 用户 / 家目录 | 项目工作目录 | 系统 |
+|---|---|---|---|---|---|
+| kkk 的 Mac Pro（本机） | 家 | kkkdeMac-Pro.local | kiki / /Users/kiki | /Users/kiki/orca/projects/vkk_client_flutter | macOS 26.7.5，Mac Pro (MacPro7,1)，32GB |
+| 苏文广的 iMac Pro | 公司 | 待补 | suwenguang / /Users/suwenguang | /Users/suwenguang/orca/vkk_client_flutter（旧克隆 /Users/suwenguang/doger/vkk_client_flutter 已不用） | iMac Pro，macOS |
 
-- 哪台在公司、哪台在家：**待用户确认**
+- **家里的机器 = kkk 的 Mac Pro（本机）**；**公司的机器 = 苏文广的 iMac Pro**（2026-12-31 用户确认）
 - 观察：本机的 `~/cow` 含另一台 2026-12-31 整理的全部记忆与知识页（同一套内容）
 
-## kkk 的 Mac Pro（本机，2026-12-31 实测）
+## 家里的机器：kkk 的 Mac Pro（本机，2026-12-31 实测）
 
 - **路径**：`~/cow` = `/Users/kiki/cow`；项目 = `/Users/kiki/orca/projects/vkk_client_flutter`
 - **知识库结构**：`~/cow/agents/kk/knowledge` 是**普通目录**（本机没有 `~/cow/shared/` 的共享软链接结构；`kk-worker/knowledge` 是独立目录，只有 index.md）
@@ -24,7 +24,7 @@
 - **到生产机器的连通性**：可**直连**生产 APP 机 `ubuntu@43.156.166.236`（kiki-sg-app），无需中转；可直连香港 `ubuntu@124.156.165.230`；在 APP 机上可免密 `ssh ubuntu@10.10.1.2` 到 DB 机（kiki-sg-db，内网）
 - 2026-12-31 生产巡检结果见当日每日记忆
 
-## 苏文广的 iMac Pro（另一台，截至 2026-12-31 的记录）
+## 公司的机器：苏文广的 iMac Pro（截至 2026-12-31 的记录）
 
 - **路径**：`~/cow` = `/Users/suwenguang/cow`；项目 = `/Users/suwenguang/orca/vkk_client_flutter`
 - **知识库结构**：`kk/knowledge`、`kk-worker/knowledge` 软链到 `~/cow/shared/kiki/knowledge/`（共享知识库 kiki）

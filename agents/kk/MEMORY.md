@@ -30,9 +30,9 @@
 
 ## 🖥️ 两台机器（2026-12-31 用户告知）
 
-- 用户有**两台机器：一台在公司、一台在家**（哪台在哪待确认）；路径、代理、到生产服务器的连通性可能不同 → **公共信息与本机特有信息分开记，本机信息注明设备**，详见 [两台机器页](knowledge/system/machines-and-env.md)
-- **kkk 的 Mac Pro（本机）**：用户 `kiki`，家目录 `/Users/kiki`，项目 `/Users/kiki/orca/projects/vkk_client_flutter`；只有 node 26 / pi 1.12，flutter/dart/cargo/gitee 未装；`~/.zshrc` 代理 `127.0.0.1:7890`（FlClash，实测未监听）；可**直连**生产 APP `43.156.166.236`（无需中转），APP 机上可 ssh 到 DB `10.10.1.2`
-- **苏文广的 iMac Pro（另一台）**：用户 `suwenguang`，家目录 `/Users/suwenguang`，项目 `/Users/suwenguang/orca/vkk_client_flutter`；开发环境已就绪（Flutter 3.38.5 / Rust 1.100 / Node 24 / pi 1.12 / gitee；pub get、proto 生成物、quasar/node_modules 均有）；代理 `127.0.0.1:7890`（命令加 `https_proxy`）；到生产连通性待核实
+- 用户有**两台机器：家里的 = kkk 的 Mac Pro（本机），公司的 = 苏文广的 iMac Pro**（2026-12-31 用户确认）；路径、代理、到生产服务器的连通性不同 → **公共信息与本机特有信息分开记，本机信息注明设备**，详见 [两台机器页](knowledge/system/machines-and-env.md)
+- **家里的机器（本机）= kkk 的 Mac Pro**：用户 `kiki`，家目录 `/Users/kiki`，项目 `/Users/kiki/orca/projects/vkk_client_flutter`；只有 node 26 / pi 1.12，flutter/dart/cargo/gitee 未装；`~/.zshrc` 代理 `127.0.0.1:7890`（FlClash，实测未监听）；可**直连**生产 APP `43.156.166.236`（无需中转），APP 机上可 ssh 到 DB `10.10.1.2`
+- **公司的机器 = 苏文广的 iMac Pro**：用户 `suwenguang`，家目录 `/Users/suwenguang`，项目 `/Users/suwenguang/orca/vkk_client_flutter`；开发环境已就绪（Flutter 3.38.5 / Rust 1.100 / Node 24 / pi 1.12 / gitee；pub get、proto 生成物、quasar/node_modules 均有）；代理 `127.0.0.1:7890`（命令加 `https_proxy`）；到生产连通性待核实
 
 ## ⚙️ 环境（公共）
 
@@ -43,7 +43,7 @@
 
 ## 📌 待办 / 开放问题
 
-- [ ] 两台机器：确认哪台在公司、哪台在家；补「苏文广的 iMac Pro」到生产的连通方式（直连/中转）与主机名
+- [ ] 两台机器：补「公司的 iMac Pro」到生产的连通方式（直连/中转）与主机名
 - [ ] 与用户一起填写 AGENT.md（角色、性格、交流风格）
 - [ ] 如需画图，提醒配置图片生成 API Key
 
