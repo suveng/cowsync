@@ -3,3 +3,4 @@
 ## [2026-12-31] synthesize | kk 技能清单
 ## [2026-12-31] synthesize | vkk_client_flutter（monorepo）
 ## [2026-12-31] ingest | KiKi 研发流程
+## [2026-12-31] synthesize | 在 vkk_client_flutter 做开发：硬约束与 kk 的应对

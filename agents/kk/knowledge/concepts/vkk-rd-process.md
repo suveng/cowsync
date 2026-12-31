@@ -85,4 +85,5 @@ KiKi（系统）→ 模块（一块业务能力）→ 功能（最小知识单�
 
 ## Related
 
+- [在 vkk_client_flutter 做开发：硬约束与 kk 的应对](vkk-dev-rules.md) — 根 AGENTS.md 对开发 Agent 的规则、kk 的工具缺口
 - [vkk_client_flutter（monorepo）](../entities/vkk-client-flutter.md) — 仓库、目录与提交规范

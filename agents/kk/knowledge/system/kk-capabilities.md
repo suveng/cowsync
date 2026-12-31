@@ -38,6 +38,11 @@ kk 是 CowAgent 框架下的一个 Agent 实例（`agents/kk`），模型 glm-5-
 - 技能不能直接"调用"，必须先 `read` 对应 `SKILL.md` 再按其指令操作，一次只读一个
 - 需要深度调研或大范围采集时优先用 `subagent`，避免把大量原文塞进主上下文
 
+### 团队协作
+- `agent_delegate` — 把自包含任务交给同团队会话里的同事（如 `kk-worker`），等它回传结果
+- `subagent` / `task` 应急"人手"：前者是临时子 Agent（explore / general-purpose），后者是后台长任务；两者都不是持久智能体
+- **kk 没有创建智能体的工具**。CowAgent 里一个智能体 = `~/cow/agents/<id>/` 目录（AGENT.md / USER.md / RULE.md / MEMORY.md + knowledge/ memory/ scheduler/ websites/）+ `~/cow/agents/team.json` 中的条目（id / name / enabled / 可选 description / model / bot_type）。用 bash/write 手工拼装理论上可行，但在 kk 工作空间之外、且不确定运行中的进程是否热加载，正式做法应走 CowAgent 界面；动手前必须征得用户同意
+
 ## Related
 
 - [kk 记忆体系](kk-memory-architecture.md) — 能力依赖的记忆/知识存储结构

@@ -15,3 +15,4 @@
 ## concepts（流程 / 方法论）
 
 - [KiKi 研发流程](concepts/vkk-rd-process.md) — 需求池六阶段流转、五域知识库、归档门禁、测试与评审规则、.pi 工具链
+- [在 vkk_client_flutter 做开发：硬约束与 kk 的应对](concepts/vkk-dev-rules.md) — 根 AGENTS.md 规则摘要、本机环境就绪状态、kk 相对 pi 的工具缺口与兜底
