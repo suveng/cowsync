@@ -7,6 +7,7 @@
 - [kk 能力清单](system/kk-capabilities.md) — kk 可用工具分组、使用边界与习惯
 - [kk 记忆体系](system/kk-memory-architecture.md) — MEMORY.md / 每日记忆 / 向量索引 / 知识库的分层与写入规则
 - [kk 技能清单](system/kk-skills.md) — 已装 3 个技能的状态；image-generation 缺 Key 未就绪
+- [CowAgent 知识库分层实测](system/cowagent-knowledge-layers.md) — 无真正共享层：知识目录永远按智能体 workspace 解析，"团队"只是会话成员列表；跨智能体共享的三种变通
 
 ## entities（项目 / 组织 / 人物）
 
