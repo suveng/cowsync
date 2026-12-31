@@ -30,4 +30,5 @@ kk 当前绑定的主项目。team.json 对 kk 的描述即「monorepo 的项目
 
 ## Related
 
+- [KiKi 研发流程](../concepts/vkk-rd-process.md) — 需求如何在 `知识库/需求池` 中流转、归档门禁与 .pi 工具链
 - [kk 能力清单](../system/kk-capabilities.md) — 拉代码、看 diff 所用工具

@@ -4,8 +4,9 @@
 
 ## 👤 用户
 
-- 姓名 / 称呼 / 职业：**尚未填写**（USER.md 为空模板，待首次获知）
+- 姓名：苏文广（2026-12-31 本人确认）；称呼暂用姓名
 - 语言：中文
+- 身份线索：`vkk_client_flutter` 远程仓库（gitee.com/suveng）所有者；多个需求的提出人
 
 ## 🧭 身份与定位
 
@@ -16,6 +17,7 @@
 ## 📁 项目
 
 - 主项目：`vkk_client_flutter` monorepo，详见 [知识页](/Users/suwenguang/cow/agents/kk/knowledge/entities/vkk-client-flutter.md)
+- 研发流程：KiKi 产品，需求在 `知识库/需求池` 按 规划中→分析中→开发中→测试中→待发布→已发生产 流转，归档时才落笔产品域/开发域/测试域，执行靠 `.pi/extensions/knowledge-flow` 与 `.pi/skills`；详见 [流程页](/Users/suwenguang/cow/agents/kk/knowledge/concepts/vkk-rd-process.md)
 - 2026-12-31：拉取 main 快进 95 提交，版本 1.3.6+480 → +483，无依赖变更
 
 ## ⚙️ 环境（设备：iMac Pro, macOS）
@@ -26,7 +28,6 @@
 ## 📌 待办 / 开放问题
 
 - [ ] 与用户一起填写 AGENT.md（角色、性格、交流风格）
-- [ ] 获知用户姓名/称呼后更新 USER.md
 - [ ] 如需画图，提醒配置图片生成 API Key
 
 ---

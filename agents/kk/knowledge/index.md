@@ -11,3 +11,7 @@
 ## entities（项目 / 组织 / 人物）
 
 - [vkk_client_flutter（monorepo）](entities/vkk-client-flutter.md) — kk 绑定的主项目：仓库、分支、目录结构、近期动态
+
+## concepts（流程 / 方法论）
+
+- [KiKi 研发流程](concepts/vkk-rd-process.md) — 需求池六阶段流转、五域知识库、归档门禁、测试与评审规则、.pi 工具链
