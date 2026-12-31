@@ -15,6 +15,10 @@
 - 团队会话里有 `kk-worker`（2026-12-31 用户告知：是专门用来给 kk 提供支持的）；可分派的自包含任务用 agent_delegate 交给它，交办后向用户说明
 - AGENT.md 中的角色/性格/风格仍是模板占位，待与用户共同填写
 
+## 🤝 协作约定
+
+- **记录类操作不要问，直接做**（2026-12-31 用户：「这个还要问我的吗？」）：归档、更新知识索引、写记忆、把已发生的事补进知识页这类可逆的内部整理，一律直接完成再简短告知；只需先确认的是对外发布（发 issue / 提 PR / 发消息）、删文件、改其他智能体目录
+
 ## 📁 项目
 
 - 主项目：`vkk_client_flutter` monorepo，详见 [知识页](/Users/suwenguang/cow/agents/kk/knowledge/entities/vkk-client-flutter.md)
