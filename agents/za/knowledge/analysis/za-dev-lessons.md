@@ -43,6 +43,8 @@
 
 ## 5. 工具与编辑纪律
 
+- **`worktree-setup.sh` 在本地没有该分支时会直接从本地 master `-b` 新建**，不会自动挂到已存在的 `origin/<分支>`（脚本注释说「远端已存在改为协作挂载」，实测 2026-12-31 没有）。建完必核 `git rev-list --count HEAD..origin/<分支>`，落后就用 `git merge --ff-only origin/<分支>` 快进（ahead=0 时无损），再 `git branch --set-upstream-to` 关联上游。本机 worktree 基址 `/Users/suwenguang/za/worktree/<需求名>/`，要在第四参数显式传入，否则脚本会推断出别的路径并 exit 9 要确认。
+
 - `edit` 的 oldText 必须先 Read 取**实际当前值**，禁拿用户期望值构造（ADR-161）；不可见字符（EM DASH U+2014 vs hyphen）先 `rg -n` / `hexdump -C` 核对。
 - ≥300 行或 ≥20KB 文件只能 `edit`，禁 `write` 整覆盖（ADR-180）。
 - 找文件用 `fsearch`（`in:` 必须绝对路径）或 `rg --files`，不用 `find`；搜内容用 `rg`，禁 BSD `grep -r`。
