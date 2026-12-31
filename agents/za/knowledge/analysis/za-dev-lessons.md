@@ -43,6 +43,9 @@
 
 ## 5. 工具与编辑纪律
 
+- **后端单测环境（本机 iMac Pro，2026-12-31 搭好）**：Python 3.9 venv 在 `/tmp/ztesettings/.venv-kbtest`，settings 在 `/tmp/ztesettings/tst_settings.py`（stub 掉 nacos/Redis，sqlite 内存库）；`/tmp` 重启会清，备份和重建步骤见 `za/jy/output/backend-test-env.md`。跑法：`PYTHONDONTWRITEBYTECODE=1 TASK_SCHEDULER_USE_REDIS=false PYTHONPATH=/tmp/ztesettings /tmp/ztesettings/.venv-kbtest/bin/python manage.py test --settings=tst_settings ai_scale.eval.tests -v 1`，基线 722 条全过。**pip 走内网源必须带代理** `https_proxy=http://127.0.0.1:7890`。前端依赖在主工作区 `npm ci --registry=https://repo.zhonganinfo.com/repository/npm-group/`（`package-lock.json`，不是 yarn）。
+- **`edit` 的 oldText 必须取整行（从 Read 结果复制完整一行），禁只取行首片段做匹配**——2026-12-31 只取 `- [x] **OQ-16 ... → ` 作 oldText，把整行替换成了半句话；修复要靠 `git show HEAD:<file>` 取原文。长文件优先用 Python 按行号/正则精确替换并 assert 匹配次数。
+
 - **`worktree-setup.sh` 在本地没有该分支时会直接从本地 master `-b` 新建**，不会自动挂到已存在的 `origin/<分支>`（脚本注释说「远端已存在改为协作挂载」，实测 2026-12-31 没有）。建完必核 `git rev-list --count HEAD..origin/<分支>`，落后就用 `git merge --ff-only origin/<分支>` 快进（ahead=0 时无损），再 `git branch --set-upstream-to` 关联上游。本机 worktree 基址 `/Users/suwenguang/za/worktree/<需求名>/`，要在第四参数显式传入，否则脚本会推断出别的路径并 exit 9 要确认。
 
 - `edit` 的 oldText 必须先 Read 取**实际当前值**，禁拿用户期望值构造（ADR-161）；不可见字符（EM DASH U+2014 vs hyphen）先 `rg -n` / `hexdump -C` 核对。
