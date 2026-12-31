@@ -6,6 +6,25 @@
 
 登录态由 **Chrome 扩展「KB Auth Sync」从浏览器采集 → POST 到本地 MCP `kb-auth`（`127.0.0.1:18765`）→ 落盘 `~/.cache/kb-auth/auth-store.json`**，agent 和脚本一律通过 `auth_get platform=<名>` 取用，**禁止向用户索要 Cookie 明文**（`.pi/APPEND_SYSTEM.md`）。
 
+## 默认路径：za 浏览器代登录（2026-12-31 起，用户指定后续都用这个）
+
+无扩展 / 扩展不同步时的标准做法；**不依赖 MCP 运行**。
+
+**固定参数**
+- NSSO 登录账号：`wb_suwenguang001`；密码存 **macOS 钥匙串**（service `kb-auth-nSSO`，account 同账号），取用 `security find-generic-password -s kb-auth-nSSO -a wb_suwenguang001 -w`；**不要向用户索要密码**。用户改密后更新钥匙串：`security add-generic-password -U -s kb-auth-nSSO -a wb_suwenguang001 -w '<新密码>'`
+- NSSO 登录页：`https://nsso.zhonganinfo.com/login.html?locale=zh_CN&service=<service>&target=<base64(平台首页)>`；直接打开平台首页会自动跳转，无需手拼
+- 平台 → `serviceName`（注入时第 2 个参数，取自现有 auth-store）：shipx=`ship` · teamx=`za-cube` · panda=`za-cube`（AGENTS.md 称 panda 与 shipx 同构，待实测）· datastudio=`za-insight` · ark-ce=`za-ark-ce` · sky=`new-za-tech-sky-web` · seraph=`seraph-service` · lingxi=`za-open-bot`
+- **代理**：众安站点必须经 `127.0.0.1:7890`。`inject.py` 是 Python，自动走系统代理无需处理；跑 `.pi/skills` 下的 tsx 技能脚本必须加前缀 `NODE_USE_ENV_PROXY=1 https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890`，否则 30s 超时
+
+1. 浏览器打开平台首页 → 跳 NSSO 登录页（账号 + 密码 + 动态令牌）
+2. 凭据一步取齐：`bash .pi/scripts/za-login/creds.sh` → 输出 `PASSWORD=` / `TOTP=` / `TOTP_LEFT=`（密码来自钥匙串，令牌由 `totp.py` 现算）；`TOTP_LEFT` <10 就等下一窗口重跑
+3. 填表顺序：账号 → 密码 → **最后**填令牌并立刻点登录（30s 窗口）；密码只出现在工具调用参数里，**回复中不得回显**
+4. 登录成功后 `evaluate` 读 `localStorage.getItem('ATLANTIS_SESSION_ID')`（及 `ATLANTIS_SERVICE_NAME`）
+5. 注入：`SES='<session>' python3 .pi/scripts/za-login/inject.py <platform> <serviceName> [probeUrl]`（写前自动备份；`source=za-browser`；probeUrl 省略则 `validation.ok=null`）
+6. **验证以浏览器内 `credentials:'omit'` 调真接口为准**（shipx：`POST /deckjob/ship/api/v1/publishes/list?version=v2&…` → 200 JSON）
+
+凭据规则：密码只存 **macOS 钥匙串**（`kb-auth-nSSO`），TOTP 种子只存 `~/.cache/kb-auth/totp-seed.png`（权限 600）；**两者都不写进记忆 / 知识 / 脚本文件**，`creds.sh` 运行时现取。密码会出现在浏览器 `fill` 的工具调用参数里（不可避免），但**回复文本中绝不回显**。
+
 ## 链路与组件
 
 | 组件 | 位置 | 职责 |
@@ -53,5 +72,5 @@ MCP 侧五处：`constants.ts`（PLATFORMS + TOOLS_VERSION 递增）/ `normalize
 - **无扩展时的注入路径**：浏览器登录 → `localStorage.getItem('ATLANTIS_SESSION_ID')` → 按 `{payload:{ok,session,serviceName,validation}, updatedAt(秒), source}` 直接写 `auth-store.json`（等价于 `/sync` 的 `store.setPlatform`）。MCP 没起也能写；写前备份，`source` 标 `za-browser` 以便溯源。
 - **NSSO 登录三要素**：账号 + 密码 + 动态令牌（TOTP，30s 窗口）。令牌二维码是 `otpauth://` 种子，本机用 `opencv-python-headless`（需 `numpy<2`）解码 + 标准 HMAC-SHA1 计算；令牌要在填表前一刻算，剩 <10s 就等下一窗口。
 - **shipx 探活 URL 已过时**：`PROBE_CONFIG.shipx.probeUrl = /api/publish/list` 在非浏览器环境下**对任何请求都回 `200 text/html`**，带不带 session 都一样——是假阳性。真接口是 `POST /deckjob/ship/api/v1/publishes/list?version=v2&…`，带 `x-usercenter-session` + `x-service-name: ship`，200 JSON 即有效。
-- **本机 Node/curl 连不上 shipx（2026-12-31）**：iMac Pro 上 Node 24 fetch、curl、`openssl s_client` 对 `shipx.zhonganonline.com:443` 全部挂死，Python urllib 与浏览器工具 100–150ms 即通。DNS 正常（172.20.127.77）。后果：`platform-shipx` 所有技能脚本 30s 超时，与登录态无关。11 月同机脚本是通的，原因待查（疑 Node 版本 / TLS 栈 / 零信任客户端）。
-- **MCP 启动受阻**：`.pi/mcp/kb-auth-ts/node_modules` 缺 devDeps（tsx）且 SDK 版本不匹配（无 `server/mcp.js`），内网 npm 镜像当时不通；npx 缓存里有 tsx（`~/.npm/_npx/*/node_modules/.bin/tsx`）但 SDK 仍缺。要恢复 MCP 需 `npm install` 修依赖。
+- **众安站点必须走代理，curl/Node 不读系统代理（2026-12-31 已解）**：iMac Pro 上 Node fetch、curl、`openssl s_client` 对 `shipx.zhonganonline.com:443` 全部挂死，而 Python urllib 与浏览器 100–150ms 即通——因为 macOS 系统代理（HTTP/HTTPS/SOCKS）指向 `127.0.0.1:7890`，Python 与浏览器自动读取，curl / Node / openssl / git / npm 不读。**Node 的 fetch 连 `https_proxy` 环境变量默认都不认**，必须 `NODE_USE_ENV_PROXY=1`（Node ≥24）。修复：`NODE_USE_ENV_PROXY=1 https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 tsx shipx_list.ts` → 正常返回。注意 `lsof -i :7890` 可能看不到代理进程（权限），以 Python `urllib.request.getproxies()` 为准。
+- **MCP 启动受阻（待处理）**：`.pi/mcp/kb-auth-ts/node_modules` 缺 devDeps（tsx）且 SDK 版本不匹配（无 `server/mcp.js`）；npx 缓存里有 tsx（`~/.npm/_npx/*/node_modules/.bin/tsx`）但 SDK 仍缺。恢复步骤：`npm install --proxy http://127.0.0.1:7890`（内网 npm 镜像 `repo.zhonganinfo.com` 同样要走代理，之前「镜像不通」就是没带代理）。
