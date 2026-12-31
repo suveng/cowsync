@@ -4,7 +4,7 @@
 
 ## 一句话
 
-登录态由 **Chrome 扩展「KB Auth Sync」从浏览器采集 → POST 到本地 MCP `kb-auth`（`127.0.0.1:18765`）→ 落盘 `~/.cache/kb-auth/auth-store.json`**，agent 和脚本一律通过 `auth_get platform=<名>` 取用，**禁止向用户索要 Cookie 明文**（`.pi/APPEND_SYSTEM.md`）。
+登录态由 **za 浏览器代登录**负责：账号 + 密码（钥匙串）+ 动态令牌登录 → 读 `ATLANTIS_SESSION_ID` → 直接写入 `~/.cache/kb-auth/auth-store.json`；技能脚本直接读该文件。**原 Chrome 扩展「KB Auth Sync」→ MCP `kb-auth`（`:18765`）链路自 2026-12-31 起停用**（用户决定：「有你，就不用 pi 了，扩展的作用也是获取登录态」）。`.pi/APPEND_SYSTEM.md` 里「禁止向用户索要 Cookie 明文」的原则仍然有效。
 
 ## 默认路径：za 浏览器代登录（2026-12-31 起，用户指定后续都用这个）
 
@@ -25,7 +25,7 @@
 
 凭据规则：密码只存 **macOS 钥匙串**（`kb-auth-nSSO`），TOTP 种子只存 `~/.cache/kb-auth/totp-seed.png`（权限 600）；**两者都不写进记忆 / 知识 / 脚本文件**，`creds.sh` 运行时现取。密码会出现在浏览器 `fill` 的工具调用参数里（不可避免），但**回复文本中绝不回显**。
 
-## 链路与组件
+## 历史链路与组件（Chrome 扩展 / MCP，2026-12-31 起停用）
 
 | 组件 | 位置 | 职责 |
 |------|------|------|
@@ -52,11 +52,11 @@ curl -s -H "x-usercenter-session: $SES" "http://<host>/api/..."
 ## 失效与刷新
 
 - **失效信号**：接口返回 `{"msg":"Unauthorized","code":401}`（CE 静态资源裸 curl 只回 33 字节也是这个）。
-- **刷新步骤**：Chrome 打开对应平台完成 SSO → 点扩展图标 → 「检查浏览器有效」→「同步」；扩展会先探活再写盘，校验不过**不写盘**并提示重登（2026-12-04 起「同步成功 = 服务端认可」）。
-- **MCP 没起**：`lsof -i :18765` 无监听 → 启用 `.mcp.json` 里的 `kb-auth` 并重启 IDE；改过 MCP 源码要 kill 旧进程让 IDE 拉新的。
+- **刷新步骤**：对目标平台重跑上方「za 浏览器代登录」SOP（登录 → 读 session → `inject.py` 注入 → 浏览器内验真接口）。
+- **扩展 / MCP 不需要起**：已停用。`auth-store.json` 格式仍与扩展 `/sync` 写入的一致，日后若要恢复扩展同步，修好 `.pi/mcp/kb-auth-ts` 依赖（`npm install --proxy http://127.0.0.1:7890`）即可，文件无需迁移。
 - **灰标「未校验」**：neptune / bops / alignment / data-factory / sky-eye 无鉴权探活接口，`validation.ok=null`，同步成功只代表读到了字符串，用前要心中有数。
 
-## 新增平台要改的地方（摘要）
+## 新增平台要改的地方（摘要，历史：扩展 / MCP 已停用）
 
 扩展侧：`src/config/constants.js`（labels / config / order）+ `popup/popup.js`（labels / order / loginUrls）+ `src/services/collect.js` 分派 + `manifest.json` host_permissions。
 MCP 侧五处：`constants.ts`（PLATFORMS + TOOLS_VERSION 递增）/ `normalize.ts` / `store.ts` 不改 / `import-manual.ts` / `server.ts`。详见 `AGENTS.md` 第 9–10 节。
@@ -73,4 +73,4 @@ MCP 侧五处：`constants.ts`（PLATFORMS + TOOLS_VERSION 递增）/ `normalize
 - **NSSO 登录三要素**：账号 + 密码 + 动态令牌（TOTP，30s 窗口）。令牌二维码是 `otpauth://` 种子，本机用 `opencv-python-headless`（需 `numpy<2`）解码 + 标准 HMAC-SHA1 计算；令牌要在填表前一刻算，剩 <10s 就等下一窗口。
 - **shipx 探活 URL 已过时**：`PROBE_CONFIG.shipx.probeUrl = /api/publish/list` 在非浏览器环境下**对任何请求都回 `200 text/html`**，带不带 session 都一样——是假阳性。真接口是 `POST /deckjob/ship/api/v1/publishes/list?version=v2&…`，带 `x-usercenter-session` + `x-service-name: ship`，200 JSON 即有效。
 - **众安站点必须走代理，curl/Node 不读系统代理（2026-12-31 已解）**：iMac Pro 上 Node fetch、curl、`openssl s_client` 对 `shipx.zhonganonline.com:443` 全部挂死，而 Python urllib 与浏览器 100–150ms 即通——因为 macOS 系统代理（HTTP/HTTPS/SOCKS）指向 `127.0.0.1:7890`，Python 与浏览器自动读取，curl / Node / openssl / git / npm 不读。**Node 的 fetch 连 `https_proxy` 环境变量默认都不认**，必须 `NODE_USE_ENV_PROXY=1`（Node ≥24）。修复：`NODE_USE_ENV_PROXY=1 https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 tsx shipx_list.ts` → 正常返回。注意 `lsof -i :7890` 可能看不到代理进程（权限），以 Python `urllib.request.getproxies()` 为准。
-- **MCP 启动受阻（待处理）**：`.pi/mcp/kb-auth-ts/node_modules` 缺 devDeps（tsx）且 SDK 版本不匹配（无 `server/mcp.js`）；npx 缓存里有 tsx（`~/.npm/_npx/*/node_modules/.bin/tsx`）但 SDK 仍缺。恢复步骤：`npm install --proxy http://127.0.0.1:7890`（内网 npm 镜像 `repo.zhonganinfo.com` 同样要走代理，之前「镜像不通」就是没带代理）。
+- **MCP 启动受阻（无需修复——2026-12-31 用户决定停用扩展 / MCP）**：`.pi/mcp/kb-auth-ts/node_modules` 缺 devDeps（tsx）且 SDK 版本不匹配（无 `server/mcp.js`）；npx 缓存里有 tsx（`~/.npm/_npx/*/node_modules/.bin/tsx`）但 SDK 仍缺。恢复步骤：`npm install --proxy http://127.0.0.1:7890`（内网 npm 镜像 `repo.zhonganinfo.com` 同样要走代理，之前「镜像不通」就是没带代理）。
