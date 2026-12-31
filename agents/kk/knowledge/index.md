@@ -8,6 +8,7 @@
 - [kk 记忆体系](system/kk-memory-architecture.md) — MEMORY.md / 每日记忆 / 向量索引 / 知识库的分层与写入规则
 - [kk 技能清单](system/kk-skills.md) — 已装 3 个技能的状态；image-generation 缺 Key 未就绪
 - [CowAgent 知识库分层实测](system/cowagent-knowledge-layers.md) — 无真正共享层：知识目录永远按智能体 workspace 解析，"团队"只是会话成员列表；跨智能体共享的三种变通
+- [两台机器：公共信息与本机特有信息](system/machines-and-env.md) — 公司/家两台机器的路径、代理、SSH 连通性、工具链差异，按设备标注
 
 ## entities（项目 / 组织 / 人物）
 

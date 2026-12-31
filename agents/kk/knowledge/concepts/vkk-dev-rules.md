@@ -18,12 +18,11 @@
 
 主工作区还有 `main-worktree-guard` 扩展硬拦写入（gitignored 路径除外），以及 LaunchAgent `com.kiki.vkk-main-sync` 每 5 分钟自动把 main 快进到 `origin/main`。
 
-## 2. 本机环境就绪状态（2026-12-31）
+## 2. 开发环境就绪状态（按设备，2026-12-31）
 
-- ✅ 工具链：Flutter 3.38.5 / Dart 3.10.4 / Rust 1.100 / Node 24 / Python 3.9 / Java 21 / `pi` 1.12.0 / `gitee` CLI
-- ✅ `vkk_client_flutter/`：`flutter pub get` 已执行（254 包）；守卫测试 `room_support_entry_removed_guard_test.dart` 6 条全绿
-- ❌ **proto 生成物缺失**：`doger_proto/dart/doger_dart_pb/lib/...` 不存在，凡引用 service 层的测试编译失败（`svip_benefit_grid_marquee_test.dart` 实测）→ 需按 Skill `grpc` 重新生成五个消费端
-- ❌ `rust_server/target`、`quasar/node_modules` 未构建；首次 cargo 编译耗时长
+- **苏文广的 iMac Pro**：工具链 ✅ Flutter 3.38.5 / Dart 3.10.4 / Rust 1.100 / Node 24 / Python 3.9 / Java 21 / `pi` 1.12.0 / `gitee` CLI；`flutter pub get` 已执行（254 包），守卫测试 6 条全绿；proto 三端生成物（Dart 877 文件 / `rust_server_proto` 已编译 / Quasar 374 文件）与 `quasar/node_modules` 均已生成；SVIP 单测 8/8 绿
+- **kkk 的 Mac Pro（本机）**：只有 node 26 / `pi` 1.12 / python3；flutter、dart、cargo、rustc、gitee 未装；未 `flutter pub get`，无 `quasar/node_modules`
+- 各设备路径、代理、SSH 连通性差异见 [两台机器：公共信息与本机特有信息](../system/machines-and-env.md)
 
 ## 3. kk 相对 pi 的工具缺口与应对
 
