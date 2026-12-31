@@ -47,3 +47,11 @@ MCP 侧五处：`constants.ts`（PLATFORMS + TOOLS_VERSION 递增）/ `normalize
 - [众安研发经验与踩坑教训](za-dev-lessons.md) — 平台注意事项（shipx / 绿洲）与 umi.js 取包假阴性
 - [众安项目群](../entities/zhong-an-projects.md) — 四条系统线与工作区布局
 - [目录即状态的 Agent 驱动开发模式](../concepts/agent-driven-kb-dev-pattern.md) — kb-auth 是「规矩落成门禁」思路在鉴权层的体现
+
+## 踩坑（2026-12-31 用 za 浏览器代登录实测）
+
+- **无扩展时的注入路径**：浏览器登录 → `localStorage.getItem('ATLANTIS_SESSION_ID')` → 按 `{payload:{ok,session,serviceName,validation}, updatedAt(秒), source}` 直接写 `auth-store.json`（等价于 `/sync` 的 `store.setPlatform`）。MCP 没起也能写；写前备份，`source` 标 `za-browser` 以便溯源。
+- **NSSO 登录三要素**：账号 + 密码 + 动态令牌（TOTP，30s 窗口）。令牌二维码是 `otpauth://` 种子，本机用 `opencv-python-headless`（需 `numpy<2`）解码 + 标准 HMAC-SHA1 计算；令牌要在填表前一刻算，剩 <10s 就等下一窗口。
+- **shipx 探活 URL 已过时**：`PROBE_CONFIG.shipx.probeUrl = /api/publish/list` 在非浏览器环境下**对任何请求都回 `200 text/html`**，带不带 session 都一样——是假阳性。真接口是 `POST /deckjob/ship/api/v1/publishes/list?version=v2&…`，带 `x-usercenter-session` + `x-service-name: ship`，200 JSON 即有效。
+- **本机 Node/curl 连不上 shipx（2026-12-31）**：iMac Pro 上 Node 24 fetch、curl、`openssl s_client` 对 `shipx.zhonganonline.com:443` 全部挂死，Python urllib 与浏览器工具 100–150ms 即通。DNS 正常（172.20.127.77）。后果：`platform-shipx` 所有技能脚本 30s 超时，与登录态无关。11 月同机脚本是通的，原因待查（疑 Node 版本 / TLS 栈 / 零信任客户端）。
+- **MCP 启动受阻**：`.pi/mcp/kb-auth-ts/node_modules` 缺 devDeps（tsx）且 SDK 版本不匹配（无 `server/mcp.js`），内网 npm 镜像当时不通；npx 缓存里有 tsx（`~/.npm/_npx/*/node_modules/.bin/tsx`）但 SDK 仍缺。要恢复 MCP 需 `npm install` 修依赖。
